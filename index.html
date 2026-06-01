@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio das Camadas OSI - Redes I</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Modelo OSI & Prática de Redes</h1>
+        <p>Interaja com as camadas para ver os comandos em ação no terminal.</p>
+    </header>
+
+    <main class="container">
+        <div class="osi-infographic" id="osi-layers">
+            <div class="layer" data-layer="7">
+                <div class="layer-number">7</div>
+                <div class="layer-info">
+                    <h2>Aplicação</h2>
+                    <p>Interface direta com softwares (HTTP, DNS, FTP).</p>
+                </div>
+            </div>
+            <div class="layer" data-layer="6">
+                <div class="layer-number">6</div>
+                <div class="layer-info">
+                    <h2>Apresentação</h2>
+                    <p>Tradução e criptografia (SSL/TLS, JPEG).</p>
+                </div>
+            </div>
+            <div class="layer" data-layer="5">
+                <div class="layer-number">5</div>
+                <div class="layer-info">
+                    <h2>Sessão</h2>
+                    <p>Controle de diálogos e conexões.</p>
+                </div>
+            </div>
+            <div class="layer" data-layer="4">
+                <div class="layer-number">4</div>
+                <div class="layer-info">
+                    <h2>Transporte</h2>
+                    <p>Comunicação ponta a ponta, portas (TCP/UDP).</p>
+                </div>
+            </div>
+            <div class="layer" data-layer="3">
+                <div class="layer-number">3</div>
+                <div class="layer-info">
+                    <h2>Rede</h2>
+                    <p>Roteamento e endereçamento IP lógico.</p>
+                </div>
+            </div>
+            <div class="layer" data-layer="2">
+                <div class="layer-number">2</div>
+                <div class="layer-info">
+                    <h2>Enlace de Dados</h2>
+                    <p>Endereçamento físico (MAC) e switches.</p>
+                </div>
+            </div>
+            <div class="layer" data-layer="1">
+                <div class="layer-number">1</div>
+                <div class="layer-info">
+                    <h2>Física</h2>
+                    <p>Transmissão de bits brutos (Cabos, Wi-Fi).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <div class="terminal-title">C:\Windows\System32\cmd.exe</div>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+                <p>Microsoft Windows [versão 10.0.19045.3324]</p>
+                <p>(c) Microsoft Corporation. Todos os direitos reservados.</p>
+                <br>
+                <p>C:\Redes> Selecione uma camada ao lado para iniciar a análise de rede...</p>
+            </div>
+        </div>
+    </main>
+
+    <button class="fab" id="open-modal-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13v-1h6v1"/><path d="M12 12v6"/><path d="M11 18h2"/></svg>
+        Gerar Quiz
+    </button>
+
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal-btn">&times;</span>
+            
+            <div id="quiz-intro">
+                <h2>Avaliação de Conhecimento</h2>
+                <p>10 perguntas de múltipla escolha. Tolerância de erro: zero.</p>
+                <button class="start-btn" id="start-quiz-btn">Iniciar Teste</button>
+            </div>
+
+            <div id="quiz-game" style="display: none;">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <p class="progress-text" id="progress-text">Processando: 1/10</p>
+                <h3 id="question-text">Carregando dados...</h3>
+                <div id="options-container" class="options-grid"></div>
+            </div>
+
+            <div id="quiz-feedback" style="display: none;">
+                <h2 id="feedback-title">Status</h2>
+                <p id="feedback-message">Mensagem</p>
+                <button class="start-btn" id="restart-quiz-btn">Reiniciar Sistema</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
